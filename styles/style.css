@@ -14,21 +14,119 @@
 
 body{
     background-color: var(--bg-color);
+    height: 100vh;
+    overflow: hidden;
+}
+
+main{
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.ball{
+    position: absolute;
+    background-color: orange;
+    border-radius:  100%;
+    width: 100px;
+    height: 100px;
+    animation: bounce ease 1s infinite;
+}
+
+.fade-in{
+    animation: fade-in linear 2s forwards infinite;
+    position: absolute;
+    overflow: hidden;
 }
 
 
-/* Standard Breakpoints */
-/* Mobile First Approach */
-@media (min-width: 320px)  { /* Mobile Small */ }
-@media (min-width: 480px)  { /* Mobile Large */ }
-@media (min-width: 768px)  { /* Tablet */ }
-@media (min-width: 1024px) { /* Desktop */ }
-@media (min-width: 1200px) { /* Large Desktop */ }
-@media (min-width: 1440px) { /* Extra Large */ }
+a{
+    width: fit-content;
+    height: fit-content;
+    background-color: blue;
+    color:white;
+}
 
-/* Desktop First Approach */
-@media (max-width: 1439px) { /* Below XL */ }
-@media (max-width: 1199px) { /* Below Large */ }
-@media (max-width: 1023px) { /* Below Desktop */ }
-@media (max-width: 767px)  { /* Below Tablet */ }
-@media (max-width: 479px)  { /* Below Mobile Large */ }
+
+img{
+    width: 330px;
+    height: 598px;
+    border: 1px solid white;
+    transition: all 1s linear;
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    /* z-index: -1; */
+}
+
+img:hover{
+    width: 330px;
+    height: 330px;
+    transform: skew(10deg);
+}
+
+
+p{
+    opacity: .5;
+    transition: all 1s;
+}
+
+p:hover{
+    opacity: 1;
+}
+
+body:has(a:hover){
+    animation: color-shift 2s;
+}
+
+button{
+    color: black;
+    background-color: hsl(0, 0%, 70%);
+
+    position: relative;
+    margin: auto;
+    padding: 10px 20px;
+    transition: all .5s ease;
+    
+}
+
+button:hover{
+    color: white;
+    background-color: hsl(255, 100%, 25%);
+    border-radius: 25px;
+    scale: 1.5;
+    transform: skew(5deg);
+}
+
+@keyframes bounce {
+    0%{
+        bottom: 0;
+    }
+    50%{
+        bottom: 50%;
+    }
+    100%{
+        bottom: 0;
+    }
+}
+
+
+@keyframes color-shift{
+    0%{
+        background-color: var(--bg-color);
+    }
+    100%{
+        background-color: orange;
+    }
+}
+
+@keyframes fade-in{
+    0%{
+        opacity: 0;
+        left: -50px;
+    }
+    100%{
+        opacity: 1;
+        left: 100%;
+    }
+}
